@@ -1,0 +1,798 @@
+/* Colors are loosely based on old datasheets: paper, ink, PCB green and copper */
+:root {
+  --paper: #f3efe6;
+  --ink: #1d1d1b;
+  --muted: #6e695f;
+  --line: #d8d1c2;
+  --pcb: #1e5b3a;
+  --copper: #c2672a;
+  --grid: rgba(30, 91, 58, 0.06);
+
+  --mono: "IBM Plex Mono", monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --paper: #111412;
+  --ink: #e6e2d7;
+  --muted: #8f8a7e;
+  --line: #2b312d;
+  --pcb: #57b97f;
+  --copper: #e48b4c;
+  --grid: rgba(87, 185, 127, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px; /* so the sticky header doesn't cover section titles */
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint engineering-paper grid */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.brand {
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.brand:hover {
+  color: var(--copper);
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+}
+
+nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--copper);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+  color: var(--copper);
+  border-color: var(--copper);
+  transform: rotate(-20deg);
+}
+
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+
+/* ---------- layout ---------- */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 80px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.hello {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--copper);
+}
+
+.part-no {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 6px 0 12px;
+}
+
+.subtitle {
+  max-width: 36ch;
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  max-width: 420px;
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.features li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 4px;
+}
+
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  background: var(--pcb);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--copper);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--copper);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: transparent;
+}
+
+
+/* ---------- portrait ---------- */
+
+.portrait {
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.portrait-frame {
+  position: relative;
+  padding: 14px;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--pcb);
+}
+
+/* little crop marks around the photo, like a print proof */
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--copper);
+}
+
+.corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.portrait figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fbf5b;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+
+/* ---------- the chip ---------- */
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.pinout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.chip {
+  display: flex;
+  align-items: stretch;
+}
+
+.chip-body {
+  position: relative;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  color: #ddd;
+  background: #1a1a1a; /* chips are black in both themes */
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.notch {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 14px;
+  background: var(--paper);
+  border-radius: 0 0 14px 14px;
+}
+
+.chip-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.chip-sub {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.pins {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0;
+}
+
+.pins.left {
+  align-items: flex-end;
+}
+
+.pins.right {
+  align-items: flex-start;
+}
+
+.pin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* flip the right side so the metal leg touches the chip */
+.pins.right .pin {
+  flex-direction: row-reverse;
+}
+
+.pin-leg {
+  width: 30px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: #222;
+  background: linear-gradient(#d4d4d4, #9a9a9a);
+  transition: background 0.15s;
+}
+
+.pin:hover .pin-leg,
+.pin:focus-visible .pin-leg,
+.pin.selected .pin-leg {
+  color: #fff;
+  background: var(--copper);
+}
+
+.pin:hover .pin-name,
+.pin.selected .pin-name {
+  color: var(--copper);
+}
+
+#readout {
+  width: 100%;
+  max-width: 380px;
+  min-height: 4.6em;
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+
+/* ---------- section headings ---------- */
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.section-title span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--paper);
+  background: var(--pcb);
+}
+
+.note {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+
+/* ---------- tables ---------- */
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.spec-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.spec-table td {
+  padding: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.spec-table td:last-child {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.spec-table tbody tr:hover {
+  background: rgba(194, 103, 42, 0.07);
+}
+
+/* skills table has no header row, so give it its own top line */
+.skills {
+  border-top: 2px solid var(--ink);
+}
+
+/* history table: description is the main column, so don't grey it out */
+.history td:first-child {
+  width: 1%; /* shrink the date column to fit its content */
+  font-family: var(--mono);
+  color: var(--copper);
+  white-space: nowrap;
+}
+
+.history td:last-child {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+
+/* ---------- certifications ---------- */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.cert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+/* looks like the little CE / RoHS stamps on real datasheets */
+.cert-mark {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--pcb);
+  border: 2px solid var(--pcb);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.cert:hover .cert-mark {
+  color: var(--copper);
+  border-color: var(--copper);
+}
+
+.cert h3 {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.cert p {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+
+/* ---------- projects ---------- */
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  border: 1.5px dashed var(--line);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.project:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--pcb);
+}
+
+.fig {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--copper);
+}
+
+.project h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.tags li {
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--line);
+}
+
+.project-link {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--pcb);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- contact ---------- */
+
+.availability {
+  max-width: 52ch;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px 20px;
+  margin-top: 28px;
+  font-family: var(--mono);
+}
+
+.order dt {
+  padding-top: 3px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.order a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--copper);
+}
+
+.order a:hover {
+  color: var(--copper);
+}
+
+
+/* ---------- footer ---------- */
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 2px solid var(--ink);
+}
+
+
+/* ---------- scroll fade-in ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .status-dot {
+    animation: none;
+  }
+}
+
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  section {
+    padding: 56px 0;
+  }
+
+  .skills-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 300px;
+    order: -1; /* photo goes above the name on small screens */
+  }
+
+  nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  .spec-table td {
+    padding: 10px 6px;
+  }
+
+  .spec-table td:first-child {
+    white-space: normal;
+  }
+
+  .chip-body {
+    width: 100px;
+  }
+
+  .order {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .order dd {
+    margin-bottom: 12px;
+  }
+}

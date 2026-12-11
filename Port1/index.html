@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sean Akiel Magtibay — Computer Engineer</title>
+  <meta name="description" content="Portfolio of Sean Akiel Magtibay, Computer Engineering graduate from De La Salle Lipa. Embedded systems, IoT and networking.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">Sean Magtibay</a>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#specs">Skills</a>
+        <a href="#certs">Certs</a>
+        <a href="#projects">Projects</a>
+        <a href="#history">Timeline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeBtn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <!-- moon: shown in light mode -->
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- sun: shown in dark mode -->
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="overview" class="hero">
+      <div class="hero-text">
+        <p class="hello">Hi, I'm</p>
+        <h1>Sean Akiel Magtibay</h1>
+        <p class="subtitle">
+          Computer Engineer. Embedded systems, IoT, networking, and getting hardware and software to work together.
+        </p>
+
+        <h2 class="label">Features</h2>
+        <ul class="features">
+          <li>BS Computer Engineering, De La Salle Lipa, 2026</li>
+          <li>Arduino development and hardware-software integration</li>
+          <li>Three CCNAv7 courses plus Fortinet and Sophos security certs</li>
+          <li>Dual-language I/O: English and Filipino</li>
+          <li>Low power consumption (runs on coffee)</li>
+        </ul>
+
+        <div class="hero-links">
+          <a href="#projects" class="btn">See my work</a>
+          <a href="resume.pdf" class="btn btn-ghost" download>Download resume</a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait-frame">
+          <img src="photo.jpg" alt="Sean Akiel Magtibay in his graduation toga" width="479" height="498">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+        </div>
+        <figcaption>
+          <span class="status-dot"></span> Open to work · Lipa City, PH
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="specs">
+      <h2 class="section-title"><span>1</span> Technical Skills &amp; Competencies</h2>
+      <p class="note">An overview of my technical knowledge, tools, and areas of expertise.</p>
+
+      <div class="skills-layout">
+        <figure class="pinout">
+          <div class="chip">
+            <div class="pins left" id="pinsLeft"></div>
+            <div class="chip-body">
+              <span class="notch"></span>
+            </div>
+            <div class="pins right" id="pinsRight"></div>
+          </div>
+          <figcaption id="readout">Hover over a pin to read it.</figcaption>
+        </figure>
+
+        <table class="spec-table skills">
+          <tbody>
+            <tr>
+              <td>Languages</td>
+              <td>Python, Java, C++, JavaScript, HTML</td>
+              <td>plus SQL for databases</td>
+            </tr>
+            <tr>
+              <td>Low-level</td>
+              <td>8086 Assembly</td>
+              <td>registers, interrupts, the works</td>
+            </tr>
+            <tr>
+              <td>Embedded</td>
+              <td>Arduino, hardware troubleshooting</td>
+              <td>hardware-software integration</td>
+            </tr>
+            <tr>
+              <td>Networking</td>
+              <td>TCP/IP, VLANs, routing &amp; switching</td>
+              <td>network configuration</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>Fortinet, Sophos Central</td>
+              <td>endpoint protection</td>
+            </tr>
+            <tr>
+              <td>Tools</td>
+              <td>VS Code, Android Studio, Figma, MS Office</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Soft skills</td>
+              <td>Problem solving, communication &amp; collaboration</td>
+              <td>works well in teams</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2 class="section-title"><span>2</span> Compliance &amp; Certifications</h2>
+      <p class="note">Tested and verified by third parties.</p>
+
+      <div class="cert-grid">
+        <div class="cert">
+          <span class="cert-mark">CCNA</span>
+          <div>
+            <h3>CCNAv7: Introduction to Networks</h3>
+            <p>Cisco Networking Academy · 2024</p>
+          </div>
+        </div>
+        <div class="cert">
+          <span class="cert-mark">CCNA</span>
+          <div>
+            <h3>CCNAv7: Switching, Routing, and Wireless Essentials</h3>
+            <p>Cisco Networking Academy · 2024</p>
+          </div>
+        </div>
+        <div class="cert">
+          <span class="cert-mark">CCNA</span>
+          <div>
+            <h3>CCNAv7: Enterprise Networking, Security, and Automation</h3>
+            <p>Cisco Networking Academy · 2025</p>
+          </div>
+        </div>
+        <div class="cert">
+          <span class="cert-mark">CSE</span>
+          <div>
+            <h3>Cybersecurity Essentials</h3>
+            <p>Cisco Networking Academy · 2025</p>
+          </div>
+        </div>
+        <div class="cert">
+          <span class="cert-mark">FCF</span>
+          <div>
+            <h3>Fortinet Certified Fundamentals in Cybersecurity</h3>
+            <p>Fortinet · 2025</p>
+          </div>
+        </div>
+        <div class="cert">
+          <span class="cert-mark">ET15</span>
+          <div>
+            <h3>Sophos Central Endpoint Protection Certified Engineer v5.0</h3>
+            <p>Sophos · 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title"><span>3</span> Application Circuits</h2>
+      <p class="note">Things I've built.</p>
+
+      <p class="empty">Projects coming soon.</p>
+
+      <!-- Project cards are hidden for now. Delete these comment lines to show them again.
+      <div class="project-grid">
+        <article class="project">
+          <p class="fig">Fig. 3.1</p>
+          <h3>[Your Arduino / IoT Project]</h3>
+          <p class="desc">
+            What it does in one or two sentences, which sensors or boards you used,
+            and what part you built yourself.
+          </p>
+          <ul class="tags">
+            <li>Arduino</li>
+            <li>C++</li>
+            <li>IoT</li>
+          </ul>
+          <a href="#" class="project-link">View source →</a>
+        </article>
+        <article class="project">
+          <p class="fig">Fig. 3.2</p>
+          <h3>[Your Thesis / Capstone]</h3>
+          <p class="desc">
+            The problem it solved and your role in it. Add a result if you have one,
+            like accuracy, speed, or cost saved.
+          </p>
+          <ul class="tags">
+            <li>Hardware</li>
+            <li>Software</li>
+          </ul>
+          <a href="#" class="project-link">Read more →</a>
+        </article>
+        <article class="project">
+          <p class="fig">Fig. 3.3</p>
+          <h3>[Your Networking Lab]</h3>
+          <p class="desc">
+            e.g. a multi-VLAN network with inter-VLAN routing you designed in Cisco Packet Tracer.
+            A screenshot of the topology makes this one stand out.
+          </p>
+          <ul class="tags">
+            <li>VLANs</li>
+            <li>Routing</li>
+            <li>Packet Tracer</li>
+          </ul>
+          <a href="#" class="project-link">View topology →</a>
+        </article>
+
+        <article class="project">
+          <p class="fig">Fig. 3.4</p>
+          <h3>This Website</h3>
+          <p class="desc">
+            Plain HTML, CSS and JavaScript, no frameworks. Styled after the component
+            datasheets I spent four years reading.
+          </p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <a href="#" class="project-link">View source →</a>
+        </article>
+      </div>
+      -->
+    </section>
+
+    <section id="history">
+      <h2 class="section-title"><span>4</span> Academic &amp; Professional Timeline</h2>
+      <p class="note">An overview of my academic journey, certifications, and professional development.</p>
+
+      <table class="spec-table history">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jun 2026</td>
+            <td><strong>Graduated</strong> — BS Computer Engineering, De La Salle Lipa</td>
+          </tr>
+          <tr>
+            <td>Jun – Jul 2025</td>
+            <td><strong>On-the-Job Training</strong> — Security Program, Experts Academy</td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td><strong>Certifications</strong> — CCNAv7 Enterprise Networking, Security &amp; Automation · Cybersecurity Essentials · Fortinet Certified Fundamentals in Cybersecurity · Sophos Central Endpoint Protection Certified Engineer v5.0</td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td><strong>Certifications</strong> — CCNAv7 Introduction to Networks · CCNAv7 Switching, Routing &amp; Wireless Essentials</td>
+          </tr>
+          <tr>
+            <td>Aug 2022</td>
+            <td><strong>Enrolled</strong> — BS Computer Engineering, De La Salle Lipa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title"><span>5</span> Information</h2>
+      <p class="availability">
+        Open to entry-level roles in embedded systems, networking, or cybersecurity.
+        Samples (a.k.a. a quick chat) are free.
+      </p>
+
+      <dl class="order">
+        <dt>Email</dt>
+        <dd><a href="mailto:akiel9magtibay@gmail.com">akiel9magtibay@gmail.com</a></dd>
+
+        <dt>Location</dt>
+        <dd>Lipa City, Philippines</dd>
+
+        <dt>LinkedIn</dt>
+        <dd><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">linkedin.com/in/yourusername</a></dd>
+
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a></dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Sean Akiel Magtibay</span>
+    <span>Specifications subject to change without notice.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
