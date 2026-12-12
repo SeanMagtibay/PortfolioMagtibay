@@ -526,6 +526,140 @@ h1 {
 }
 
 
+/* ---------- about ---------- */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.summary {
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+/* highlighter-pen effect on the key phrases */
+.summary mark {
+  color: inherit;
+  background: linear-gradient(transparent 60%, rgba(194, 103, 42, 0.35) 60%);
+  padding: 0 2px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  border-top: 2px solid var(--ink);
+}
+
+.facts dt,
+.facts dd {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-top: 13px;
+}
+
+
+/* ---------- resume ---------- */
+
+.resume-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.paper {
+  position: relative;
+  display: block;
+  transform: rotate(-2deg);
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 10px 10px 0 var(--pcb);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.paper:hover {
+  transform: rotate(0deg) translate(-3px, -3px);
+  box-shadow: 14px 14px 0 var(--copper);
+}
+
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paper-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--paper);
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.paper:hover .paper-hint,
+.paper:focus-visible .paper-hint {
+  opacity: 1;
+}
+
+.resume-info h3 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.resume-role {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--copper);
+  margin-bottom: 20px;
+}
+
+.resume-points {
+  list-style: none;
+  margin-bottom: 28px;
+}
+
+.resume-points li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 4px;
+}
+
+.resume-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  background: var(--pcb);
+}
+
+.resume-meta {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
 /* ---------- certifications ---------- */
 
 .cert-grid {
@@ -739,8 +873,20 @@ footer {
     padding: 56px 0;
   }
 
-  .skills-layout {
+  .skills-layout,
+  .about-layout,
+  .resume-layout {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .paper {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .summary {
+    font-size: 1.1rem;
   }
 
   .portrait {
